@@ -4,9 +4,9 @@ GPT Mini 是基于 [GPT 白龙娘动态桌宠 v0.5.1](https://github.com/jingh12
 
 ## 下载
 
-- [Intel Mac 安装包（DMG）](https://github.com/z010318/gpt-mini/releases/latest/download/GPT-Mini-Intel-Mac.dmg)
-- [完整源码包（ZIP）](https://github.com/z010318/gpt-mini/releases/latest/download/GPT-Mini-Intel-Mac-source.zip)
-- [SHA-256 校验文件](https://github.com/z010318/gpt-mini/releases/latest/download/GPT-Mini-SHA256SUMS.txt)
+- [Intel Mac 安装包（DMG）](https://github.com/z010318/gpt-mini/releases/download/v0.5.1-intel-mac/GPT-Mini-Intel-Mac.dmg)
+- [完整源码包（ZIP）](https://github.com/z010318/gpt-mini/releases/download/v0.5.1-intel-mac/GPT-Mini-Intel-Mac-source.zip)
+- [SHA-256 校验文件](https://github.com/z010318/gpt-mini/releases/download/v0.5.1-intel-mac/GPT-Mini-SHA256SUMS.txt)
 
 打开 DMG 后，将 GPT Mini.app 拖到“应用程序”文件夹即可。此版本面向 Intel Mac（x86_64），不是 Apple Silicon 通用包。
 
