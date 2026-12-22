@@ -19,7 +19,7 @@ jobs:
       - name: Install Qt runtime libraries
         run: |
           sudo apt-get update
-          sudo apt-get install -y libxcb-cursor0 libxkbcommon-x11-0 libxcb-icccm4 libxcb-keysyms1 libxcb-image0 libxcb-render-util0 libxcb-xinerama0 libgl1 libegl1
+          sudo apt-get install -y libxcb-cursor0 libxkbcommon-x11-0 libxcb-icccm4 libxcb-keysyms1 libxcb-image0 libxcb-render-util0 libxcb-xinerama0 libxcb-shape0 libpulse0 libgl1 libegl1 xvfb xauth
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -39,6 +39,23 @@ jobs:
           python -m pip install -r requirements-linux.txt
           python work/build_linux.py
           cp dist-gpt-mini-linux/GPT-Mini-Linux-x86_64.tar.gz "$GITHUB_WORKSPACE/"
+      - name: Launch the packaged pet on X11
+        run: |
+          mkdir -p "$RUNNER_TEMP/gpt-mini-smoke" "$RUNNER_TEMP/gpt-mini-data/app"
+          tar -xzf GPT-Mini-Linux-x86_64.tar.gz -C "$RUNNER_TEMP/gpt-mini-smoke"
+          export BAILONG_DATA_DIR="$RUNNER_TEMP/gpt-mini-data"
+          export QT_QPA_PLATFORM=xcb
+          timeout 90s xvfb-run -a -s "-screen 0 1280x800x24" "$RUNNER_TEMP/gpt-mini-smoke/GPT-Mini/run.sh" --preview
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          from PIL import Image
+
+          preview = Path(os.environ["BAILONG_DATA_DIR"]) / "app/桌宠窗口预览.png"
+          with Image.open(preview) as image:
+              assert image.convert("RGBA").getchannel("A").getbbox(), "The pet window did not render"
+              print(f"Pet window rendered on X11: {image.width} x {image.height}")
+          PY
       - name: Create checksum and upload release assets
         env:
           GH_TOKEN: ${{ github.token }}
